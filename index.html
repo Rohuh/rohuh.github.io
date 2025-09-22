@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohullah Mohammadi - IT Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero .title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Sections */
+        .section-light {
+            background-color: white;
+        }
+        
+        .section-dark {
+            background-color: #f5f7fa;
+        }
+        
+        /* Summary Section */
+        .summary {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-left: 4px solid var(--secondary);
+            padding-left: 0.5rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skill-list li:before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+        
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 80px;
+        }
+        
+        .timeline-date {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            padding: 0.5rem;
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content .company {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content ul {
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Education & Certifications */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 0.5rem;
+        }
+        
+        .education-item, .cert-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .education-item:last-child, .cert-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .education-item h4, .cert-item h4 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .education-item p, .cert-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Languages */
+        .languages-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .language {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .language h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .language .level {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-left: 60px;
+            }
+            
+            .timeline-date {
+                width: 40px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Rohullah Mohammadi</div>
+                <ul class="nav-links">
+                    <li><a href="#summary">Summary</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="profile-container">
+                <!-- Placeholder for profile picture - replace with your actual image -->
+                <img src="roro.jpg" alt="Rohullah Mohammadi" class="profile-img">
+                <h1>Rohullah Mohammadi</h1>
+                <div class="title">IT Specialist | Cybersecurity Professional</div>
+                <p>Experienced IT Specialist with 5+ years in IT support, system administration, and Microsoft technologies</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Woodbridge, VA</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(571) 343-8814</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mrohullah48@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <span>linkedin.com/in/rohullahtechpro</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Summary -->
+    <section id="summary" class="section-light">
+        <div class="container">
+            <h2>Professional Summary</h2>
+            <div class="summary">
+                <p>Experienced IT Specialist with 5+ years of hands-on experience in IT support, system administration, and Microsoft technologies across enterprise environments. Skilled in Windows Server, Active Directory, Azure AD, Intune, Office 365, and network administration. Adept at troubleshooting, asset management, and coordinating with Managed Service Providers (MSPs) to deliver seamless IT operations. Passionate about cloud technologies, automation, and improving IT processes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-dark">
+        <div class="container">
+            <h2>Core Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Technical Expertise</h3>
+                    <ul class="skill-list">
+                        <li>IT Support & Troubleshooting (Tier 1–3)</li>
+                        <li>Microsoft Windows 10/11 & Windows Server</li>
+                        <li>Active Directory | Azure AD | Entra ID</li>
+                        <li>Microsoft Intune, Autopilot, PowerShell</li>
+                        <li>Office 365 & Microsoft 365 Administration</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Networking & Security</h3>
+                    <ul class="skill-list">
+                        <li>LAN/WAN | VPN | VLAN | NAT | BGP</li>
+                        <li>Virtualization: VMware & Hyper-V</li>
+                        <li>Device Imaging, Backup & Recovery</li>
+                        <li>Cybersecurity Monitoring & Endpoint Security</li>
+                        <li>ITIL, ServiceNow, & Jira Ticketing Systems</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Professional Attributes</h3>
+                    <ul class="skill-list">
+                        <li>Strong problem-solving and analytical mindset</li>
+                        <li>Clear communication with technical and non-technical users</li>
+                        <li>Thrives in collaborative and independent environments</li>
+                        <li>Passionate about cloud technologies and security</li>
+                        <li>Commitment to continuous improvement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-light">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2023<br>Present</div>
+                    <div class="timeline-content">
+                        <h3>IT Specialist II</h3>
+                        <div class="company">Boston Consulting Group (BCG) – Washington, DC</div>
+                        <ul>
+                            <li>Serve as the primary IT point of contact for 150+ employees in a hybrid environment.</li>
+                            <li>Manage user accounts, permissions, and policies via Active Directory and Azure AD.</li>
+                            <li>Administer endpoints through Intune and Autopilot, ensuring compliance and security.</li>
+                            <li>Support onboarding/offboarding processes, including device provisioning and access controls.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2022<br>2023</div>
+                    <div class="timeline-content">
+                        <h3>IT Specialist</h3>
+                        <div class="company">Bright Expedite – Woodbridge, VA</div>
+                        <ul>
+                            <li>Provided Tier 1 & 2 technical support, configuring workstations, routers, and switches.</li>
+                            <li>Administered VPNs, VLANs, NAT, and routing protocols (EIGRP/BGP) to maintain network stability.</li>
+                            <li>Delivered Office 365 administration, including account setup and license management.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2019<br>2022</div>
+                    <div class="timeline-content">
+                        <h3>IT Specialist</h3>
+                        <div class="company">JSA Inc. – Silver Spring, MD</div>
+                        <ul>
+                            <li>Managed Active Directory, DNS, DHCP, and GPOs in a Windows Server environment.</li>
+                            <li>Supported virtual environments using VMware and Hyper-V, optimizing system performance.</li>
+                            <li>Monitored and configured Cisco Meraki and HP firewalls, ensuring secure network traffic.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2016<br>2017</div>
+                    <div class="timeline-content">
+                        <h3>IT Help Desk</h3>
+                        <div class="company">New Tech – Kabul, Afghanistan</div>
+                        <ul>
+                            <li>Delivered help desk support, software installations, and upgrades for enterprise systems.</li>
+                            <li>Maintained endpoint security and resolved user-reported hardware/software issues.</li>
+                            <li>Supported device imaging and deployment processes for new employees.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2014<br>2016</div>
+                    <div class="timeline-content">
+                        <h3>IT Help Desk</h3>
+                        <div class="company">Nazari Agency – Kabul, Afghanistan</div>
+                        <ul>
+                            <li>Provided Tier 1 technical support, troubleshooting network and application issues.</li>
+                            <li>Maintained system health, installed updates, and ensured smooth daily IT operations.</li>
+                            <li>Managed user accounts and device provisioning for internal staff.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="section-dark">
+        <div class="container">
+            <h2>Education & Certifications</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <h4>Bachelor of Science in Cybersecurity Studies</h4>
+                        <p>George Mason University, Fairfax, VA (Expected Dec 2024)</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Associate Degree in Cybersecurity</h4>
+                        <p>Northern Virginia Community College, Annandale, VA (Dec 2022)</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>Diploma in Information Technology</h4>
+                        <p>INFO-Tech Kamgar, Kabul, Afghanistan (2014)</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Certifications & Training</h3>
+                    <div class="cert-item">
+                        <h4>Microsoft 365 & Intune</h4>
+                        <p>Hands-on practice</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>PowerShell Scripting</h4>
+                        <p>Beginner level</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>ITIL Foundations</h4>
+                        <p>Familiarity</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>CompTIA Security+</h4>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>Microsoft 365: Modern Desktop Administrator</h4>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Projects & Labs</h3>
+                    <div class="cert-item">
+                        <h4>Cybersecurity Lab</h4>
+                        <p>Built a local environment with Windows Server 2022, Kali Linux, pfSense firewall, DNS/DHCP, and Active Directory.</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>Intune & GPO Management</h4>
+                        <p>Practiced cloud-based provisioning and software deployments via group policies.</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>Automation with PowerShell</h4>
+                        <p>Developed scripts to automate user and device management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Languages</h2>
+            <div class="languages-container">
+                <div class="language">
+                    <h4>English</h4>
+                    <div class="level">Professional</div>
+                </div>
+                <div class="language">
+                    <h4>Dari</h4>
+                    <div class="level">3/3/3</div>
+                </div>
+                <div class="language">
+                    <h4>Farsi</h4>
+                    <div class="level">3/2+</div>
+                </div>
+                <div class="language">
+                    <h4>Pashto</h4>
+                    <div class="level">2/2</div>
+                </div>
+                <div class="language">
+                    <h4>Urdu</h4>
+                    <div class="level">3/3</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <h3>Get In Touch</h3>
+                <p>I'm always open to discussing new opportunities and IT challenges.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(571) 343-8814</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>mrohullah48@gmail.com</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p>&copy; 2023 Rohullah Mohammadi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
